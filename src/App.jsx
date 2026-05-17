@@ -3,12 +3,13 @@ import Home from './pages/Home'
 import ProductList from './pages/ProductList'
 import Cart from './pages/Cart'
 import Header from './components/Header'
+import './App.css'
 import styles from './App.module.css'
 
 function App() {
   return (
     <Router basename="/paradise-nursery/">
-      <div className={styles.appContainer}>
+      <div className="appContainer">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route

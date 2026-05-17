@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { addToCart } from '../store/cartSlice'
+import { addItem } from '../store/cartSlice'
 import styles from './ProductCard.module.css'
 import { useState, useEffect } from 'react'
 
@@ -15,7 +15,7 @@ const ProductCard = ({ plant }) => {
 
   const handleAddToCart = () => {
     dispatch(
-      addToCart({
+      addItem({
         id: plant.id,
         name: plant.name,
         price: plant.price,

@@ -1,5 +1,5 @@
 import { useDispatch } from 'react-redux'
-import { removeFromCart, updateQuantity } from '../store/cartSlice'
+import { removeItem, updateQuantity } from '../store/cartSlice'
 import styles from './CartItem.module.css'
 
 const CartItem = ({ item }) => {
@@ -12,11 +12,17 @@ const CartItem = ({ item }) => {
   const handleDecrement = () => {
     if (item.quantity > 1) {
       dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))
+    } else if (item.quantity === 1) {
+      // Remove item when quantity reaches 0
+      dispatch(removeItem({ id: item.id }))
     }
   }
 
   const handleDelete = () => {
-    dispatch(removeFromCart({ id: item.id }))
+    // Ensure item is completely removed from cart
+    if (item && item.id) {
+      dispatch(removeItem({ id: item.id }))
+    }
   }
 
   const totalForItem = (item.price * item.quantity).toFixed(2)

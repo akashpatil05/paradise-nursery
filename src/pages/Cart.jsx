@@ -6,6 +6,15 @@ import styles from './Cart.module.css'
 const Cart = () => {
   const { items, totalItems, totalPrice } = useSelector((state) => state.cart)
 
+  // Function to calculate total amount across all items
+  const calculateTotalAmount = () => {
+    return items.reduce((total, item) => {
+      return total + (item.price * item.quantity)
+    }, 0).toFixed(2)
+  }
+
+  const displayTotal = calculateTotalAmount()
+
   return (
     <div className={styles.cart}>
       <h1 className={styles.pageTitle}>🛒 Shopping Cart</h1>
@@ -42,7 +51,7 @@ const Cart = () => {
 
             <div className={styles.totalCost}>
               <span>Total Cost:</span>
-              <span>${totalPrice.toFixed(2)}</span>
+              <span>${displayTotal}</span>
             </div>
 
             <div className={styles.buttons}>

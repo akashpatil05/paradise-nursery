@@ -6,7 +6,7 @@ const Home = () => {
   return (
     <div className={styles.home}>
       <div className={styles.container}>
-        <h1 className={styles.companyName}>🌿 Paradise Nursery</h1>
+        <h1 className={styles.companyName}>Welcome to Paradise Nursery 🌿</h1>
         <p className={styles.tagline}>Bring Nature Home</p>
         <div>
           <AboutUs />
