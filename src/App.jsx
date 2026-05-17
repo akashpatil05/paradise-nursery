@@ -1,8 +1,9 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import ProductList from './pages/ProductList'
 import Cart from './pages/Cart'
 import Header from './components/Header'
+import AboutUs from './components/AboutUs'
 import './App.css'
 import styles from './App.module.css'
 
